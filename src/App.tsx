@@ -47,11 +47,11 @@ function App() {
       <Header />
 
       {/* 2. Área central com ocupação harmônica, tipografia Open Sans e espaçamento correto para header fixo */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-16 sm:pb-24">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 sm:pb-24">
 
         {/* Seção 1: QUEM SOMOS? */}
-        <section id="quem-somos" className="py-10 sm:py-16">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+        <section id="quem-somos" className="pt-2 sm:pt-4 pb-10 sm:pb-16">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-3">
             <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#A00000] uppercase bg-red-50 border border-red-200/80 shadow-xs">
               Sobre a Dewice Tech
             </span>
