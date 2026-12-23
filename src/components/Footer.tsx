@@ -141,7 +141,7 @@ export const Footer: React.FC = () => {
 
                 {/* WhatsApp */}
                 <a
-                  href="https://wa.me/553432295277"
+                  href="https://wa.me/553432295277?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Dewice%20Tech."
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"

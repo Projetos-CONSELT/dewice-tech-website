@@ -16,6 +16,7 @@ const navItems: NavItem[] = [
 export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('#home')
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,6 +26,24 @@ export const Header: React.FC = () => {
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.querySelector(item.href))
+      .filter((section): section is Element => section !== null)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visibleSection) setActiveSection(`#${visibleSection.target.id}`)
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: [0, 0.25, 0.5] }
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
   }, [])
 
   const handleNavClick = useCallback(
@@ -60,11 +79,11 @@ export const Header: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 font-sans ${
         isScrolled
-          ? 'bg-[#001A5C]/95 backdrop-blur-md shadow-[0_4px_25px_rgba(0,0,0,0.3)] border-b border-[#A00000]/30 py-3'
-          : 'bg-[#001A5C] border-b border-[#A00000]/20 py-4 sm:py-5'
+          ? 'bg-[#001A5C]/90 backdrop-blur-md shadow-[0_4px_25px_rgba(0,0,0,0.2)] border-b border-white/10 py-3'
+          : 'bg-[#001A5C]/90 backdrop-blur-md border-b border-white/10 py-4 sm:py-5'
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
           {/* 1. Logotipo à esquerda */}
           <div className="flex items-center justify-start">
@@ -90,7 +109,12 @@ export const Header: React.FC = () => {
               <button
                 key={item.href}
                 onClick={() => handleNavClick(item.href)}
-                className="text-[13px] font-bold text-slate-200 uppercase tracking-wider hover:text-white transition-colors duration-300 ease-out relative py-1 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#A00000] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left after:rounded-full cursor-pointer"
+                aria-current={activeSection === item.href ? 'location' : undefined}
+                className={`relative cursor-pointer py-1 text-[13px] font-bold uppercase tracking-wider transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:rounded-full after:bg-[#A00000] after:transition-transform after:duration-300 ${
+                  activeSection === item.href
+                    ? 'text-white after:scale-x-100'
+                    : 'text-slate-200 after:scale-x-0 hover:text-white hover:after:scale-x-100'
+                }`}
               >
                 {item.label}
               </button>
@@ -139,7 +163,7 @@ export const Header: React.FC = () => {
 
             {/* WhatsApp */}
             <a
-              href="https://wa.me/553432295277"
+              href="https://wa.me/553432295277?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Dewice%20Tech."
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Fale conosco via WhatsApp"
@@ -154,7 +178,7 @@ export const Header: React.FC = () => {
           {/* 4. Botão Hamburguer (mobile) */}
           <div className="flex md:hidden items-center gap-3">
             <a
-              href="https://wa.me/553432295277"
+              href="https://wa.me/553432295277?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Dewice%20Tech."
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
@@ -201,7 +225,12 @@ export const Header: React.FC = () => {
                 <button
                   key={item.href}
                   onClick={() => handleNavClick(item.href)}
-                  className="text-left text-sm font-bold text-slate-200 uppercase tracking-wider hover:text-white hover:bg-[#A00000]/20 px-3 py-2.5 rounded-lg transition-all"
+                  aria-current={activeSection === item.href ? 'location' : undefined}
+                  className={`rounded-lg px-3 py-2.5 text-left text-sm font-bold uppercase tracking-wider transition-all ${
+                    activeSection === item.href
+                      ? 'bg-[#A00000]/20 text-white'
+                      : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                  }`}
                 >
                   {item.label}
                 </button>
@@ -243,7 +272,7 @@ export const Header: React.FC = () => {
                 </a>
 
                 <a
-                  href="https://wa.me/553432295277"
+                  href="https://wa.me/553432295277?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Dewice%20Tech."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white border border-white/20 text-xs font-semibold text-[#25D366] shadow-sm hover:bg-slate-100 transition-all"
