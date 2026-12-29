@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Foto da equipe</title>
+  <desc id="desc">Placeholder identificado para futura fotografia da equipe Dewice Tech.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#e8eef8"/>
+      <stop offset="1" stop-color="#c5d3e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#background)"/>
+  <circle cx="600" cy="365" r="240" fill="#ffffff" opacity=".42"/>
+  <g fill="#001A5C" opacity=".9">
+    <circle cx="395" cy="360" r="75"/>
+    <circle cx="600" cy="300" r="90"/>
+    <circle cx="805" cy="360" r="75"/>
+    <path d="M240 690c8-142 66-220 155-220s147 78 155 220H240Zm190 0c8-178 70-278 170-278s162 100 170 278H430Zm300 0c8-142 66-220 155-220s147 78 155 220H730Z"/>
+  </g>
+  <rect x="295" y="730" width="610" height="88" rx="44" fill="#fff" opacity=".94"/>
+  <text x="600" y="788" text-anchor="middle" fill="#001A5C" font-family="Arial,sans-serif" font-size="38" font-weight="700">Foto da equipe</text>
+</svg>

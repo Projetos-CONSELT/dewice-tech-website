@@ -4,9 +4,7 @@ import { Footer } from './components/Footer'
 import { BlueToWhiteDivider } from './components/BlueToWhiteDivider'
 import { Contact } from './components/Contact'
 import painelFuturistaImg from './assets/painel-futurista.jpg'
-
-const whatsappUrl =
-  'https://wa.me/553432295277?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Dewice%20Tech.'
+import { DEFAULT_WHATSAPP_URL, getWhatsAppUrl } from './config'
 
 const servicosData = [
   {
@@ -95,56 +93,58 @@ function App() {
     >
       <Header />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 sm:pb-24">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
         <section
           id="home"
           data-reveal
-          className="grid grid-cols-1 items-center gap-9 pb-16 pt-6 sm:gap-12 sm:pb-20 lg:grid-cols-[1fr_1.12fr] lg:gap-16"
+          className="site-hero relative left-1/2 w-screen -translate-x-1/2 py-14 pt-28 text-[#10234F] sm:py-20 sm:pt-32"
         >
-          <div className="py-2 sm:py-8">
-            <p className="mb-4 text-sm font-extrabold uppercase tracking-[0.16em] text-[#A00000]">
-              Automação industrial · Uberlândia/MG
-            </p>
-            <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight text-[#10234F] sm:text-5xl lg:text-[58px]">
-              Tecnologia que move a indústria com{' '}
-              <span className="text-[#A00000]">eficiência</span> e{' '}
-              <span className="text-[#A00000]">confiança</span>.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              Há 15 anos desenvolvendo soluções de automação e integração para
-              processos industriais.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#A00000] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-red-900/15 transition hover:-translate-y-0.5 hover:bg-[#820000]"
-              >
-                Fale com um especialista
-              </a>
-              <a
-                href="#servicos"
-                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#001A5C]/30 px-6 py-3 text-sm font-bold text-[#001A5C] transition hover:-translate-y-0.5 hover:border-[#001A5C] hover:bg-[#001A5C]/5"
-              >
-                Conheça nossos serviços
-              </a>
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-9 px-4 sm:gap-12 sm:px-6 lg:grid-cols-[1fr_1.12fr] lg:gap-16 lg:px-8">
+            <div className="py-2 sm:py-8">
+              <p className="mb-4 text-sm font-extrabold uppercase tracking-[0.16em] text-[#A00000]">
+                Automação industrial · Uberlândia/MG
+              </p>
+              <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight text-[#001A5C] sm:text-5xl lg:text-[58px]">
+                Tecnologia que move a indústria com{' '}
+                <span className="text-[#A00000]">eficiência</span> e{' '}
+                <span className="text-[#A00000]">confiança</span>.
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
+                Há 15 anos desenvolvendo soluções de automação e integração para
+                processos industriais.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={DEFAULT_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#A00000] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-red-900/15 transition hover:-translate-y-0.5 hover:bg-[#820000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Fale com um especialista
+                </a>
+                <a
+                  href="#servicos"
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#001A5C]/40 px-6 py-3 text-sm font-bold text-[#001A5C] transition hover:-translate-y-0.5 hover:bg-[#001A5C]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001A5C]"
+                >
+                  Conheça nossos serviços
+                </a>
+              </div>
             </div>
-          </div>
-          <div className="h-72 overflow-hidden rounded-3xl shadow-2xl shadow-[#001A5C]/20 sm:h-[390px] lg:h-[460px]">
-            <img
-              src={painelFuturistaImg}
-              alt="Painel tecnológico representando as soluções de automação industrial"
-              className="h-full w-full object-cover"
-              fetchPriority="high"
-            />
+            <div className="h-72 overflow-hidden rounded-3xl shadow-2xl shadow-black/30 sm:h-[390px] lg:h-[460px]">
+              <img
+                src={painelFuturistaImg}
+                alt="Painel tecnológico representando as soluções de automação industrial"
+                className="h-full w-full object-cover"
+                fetchPriority="high"
+              />
+            </div>
           </div>
         </section>
 
         <section
           aria-label="Dewice Tech em números"
           data-reveal
-          className="mb-16 grid grid-cols-1 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-6 py-2 shadow-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-3"
+          className="relative z-10 mx-auto -mt-12 mb-9 grid max-w-7xl grid-cols-1 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-6 py-2 shadow-xl sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-3"
         >
           {[
             ['15 anos', 'de experiência industrial'],
@@ -160,146 +160,164 @@ function App() {
           ))}
         </section>
 
-        <BlueToWhiteDivider inverted />
+        <BlueToWhiteDivider inverted blueColor="#001A5C" />
 
         <section
           id="quem-somos"
           data-reveal
-          className="relative left-1/2 w-screen -translate-x-1/2 bg-[#0C204F] py-16 text-white sm:py-20"
+          className="relative left-1/2 w-screen -translate-x-1/2 bg-[#001A5C] py-16 text-white sm:py-20"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#F06A83]">
-              Nosso legado
+            <p className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#FF5A5A]">
+              NOSSO LEGADO
             </p>
-            <h2 className="mb-8 text-3xl font-extrabold uppercase tracking-tight sm:mb-10 sm:text-4xl">
-              Quem somos
+            <h2 className="mb-8 text-3xl font-extrabold uppercase tracking-tight text-white sm:mb-10 sm:text-4xl">
+              QUEM SOMOS
             </h2>
-            <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.9fr_2.1fr]">
-              <div className="relative min-h-64 overflow-hidden rounded-2xl shadow-xl sm:min-h-80 lg:min-h-full">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <div className="space-y-5">
+                <p className="text-base leading-relaxed text-slate-100 sm:text-lg">
+                  A Dewice Tech Automação representa a essência natural da tecnologia e é sinônimo de resiliência. São 15 anos de paixão em desenvolver soluções eficientes para o setor industrial.
+                </p>
+                <p className="text-base leading-relaxed text-slate-100 sm:text-lg">
+                  Nossa excelência vem da constante inovação tecnológica, da metodologia rigorosa dos projetos e do alto nível técnico dos nossos profissionais.
+                </p>
+                <a
+                  href="#contato"
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#A00000] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#820000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001A5C]"
+                >
+                  Fale conosco
+                </a>
+              </div>
+              <div className="team-photo-frame">
                 <img
-                  src={painelFuturistaImg}
-                  alt="Painel industrial desenvolvido para automação de processos"
-                  className="absolute inset-0 h-full w-full object-cover"
+                  src="/img/equipe-placeholder.svg"
+                  alt="Foto da equipe (placeholder para substituir por fotografia real)"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#001A5C]/90 via-[#001A5C]/15 to-transparent" />
-                <p className="absolute bottom-5 left-5 right-5 text-lg font-bold text-white sm:text-xl">
-                  Engenharia aplicada a processos que não podem parar.
+              </div>
+            </div>
+
+            <div className="mt-12 rounded-2xl bg-[#EEF2FA] p-5 sm:mt-16 sm:p-8">
+              <div className="mb-8 text-center">
+                <p className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#A00000]">
+                  NOSSOS PILARES
                 </p>
+                <h3 className="text-2xl font-extrabold text-[#10234F] sm:text-3xl">
+                  Missão, Visão e Valores
+                </h3>
               </div>
               <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
-              <article className="flex h-full flex-col rounded-2xl bg-white p-6 text-[#10234F] sm:p-7">
-                <div className="mb-4 flex items-center gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-100 text-sm font-extrabold text-[#B51F3B]">
-                    01
-                  </span>
-                  <h3 className="text-xl font-extrabold uppercase">Missão</h3>
-                </div>
-                <p className="text-base leading-relaxed text-slate-600">
-                  Prover nossos clientes com soluções inovadoras e tecnológicas,
-                  que agregam valor aos seus processos e produtos.
-                </p>
-                <ul className="mt-3 space-y-2 text-base text-slate-600">
-                  {[
-                    'Qualidade',
-                    'Produtividade',
-                    'Eficiência',
-                    'Competitividade',
-                    'Meio Ambiente',
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#B51F3B]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                <article className="pillar-card flex h-full flex-col rounded-xl border border-slate-200 border-t-[3px] border-t-[#A00000] bg-white p-6 text-[#10234F] shadow-sm sm:p-7">
+                  <div className="mb-4 flex items-center gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-rose-100 text-[#A00000]">
+                      <PillarIcon name="mission" />
+                    </span>
+                    <h4 className="text-lg font-extrabold uppercase">Missão</h4>
+                  </div>
+                  <p className="text-base leading-relaxed text-slate-600">
+                    Prover nossos clientes com soluções inovadoras e tecnológicas,
+                    que agregam valor aos seus processos e produtos.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {[
+                      'Qualidade',
+                      'Produtividade',
+                      'Eficiência',
+                      'Competitividade',
+                      'Meio Ambiente',
+                    ].map((item) => (
+                      <span key={item} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </article>
 
-              <article className="flex h-full flex-col rounded-2xl bg-white p-6 text-[#10234F] sm:p-7">
-                <div className="mb-4 flex items-center gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-100 text-sm font-extrabold text-[#B51F3B]">
-                    02
+                <article className="pillar-card flex h-full flex-col rounded-xl border border-slate-200 border-t-[3px] border-t-[#A00000] bg-white p-6 text-[#10234F] shadow-sm sm:p-7">
+                  <div className="mb-4 flex items-center gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-rose-100 text-[#A00000]">
+                      <PillarIcon name="vision" />
+                    </span>
+                    <h4 className="text-lg font-extrabold uppercase">Visão</h4>
+                  </div>
+                  <p className="text-base leading-relaxed font-normal text-slate-600">
+                    Ser referência na indústria em soluções tecnológicas em Automação Industrial.
+                  </p>
+                  <span className="mt-auto self-start rounded-full bg-rose-50 px-3 py-1 text-sm font-semibold text-[#A00000]">
+                    Foco na Indústria 4.0
                   </span>
-                  <h3 className="text-xl font-extrabold uppercase">Visão</h3>
-                </div>
-                <p className="text-lg font-bold leading-relaxed">
-                  Ser referência em automação industrial, construindo relações
-                  duradouras e soluções que acompanham a evolução da indústria.
-                </p>
-                <p className="mt-auto pt-6 text-sm font-extrabold uppercase text-[#B51F3B]">
-                  Foco na Indústria 4.0
-                </p>
-              </article>
+                </article>
 
-              <article className="flex h-full flex-col rounded-2xl bg-white p-6 text-[#10234F] sm:p-7">
-                <div className="mb-4 flex items-center gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-100 text-sm font-extrabold text-[#B51F3B]">
-                    03
-                  </span>
-                  <h3 className="text-xl font-extrabold uppercase">Valores</h3>
-                </div>
-                <ul className="space-y-2 text-base text-slate-600">
-                  {[
-                    'Inovação',
-                    'Confiança e respeito',
-                    'Ética',
-                    'Qualidade e Pontualidade',
-                    'Responsabilidade Social',
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#B51F3B]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                <article className="pillar-card flex h-full flex-col rounded-xl border border-slate-200 border-t-[3px] border-t-[#A00000] bg-white p-6 text-[#10234F] shadow-sm sm:p-7">
+                  <div className="mb-4 flex items-center gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-rose-100 text-[#A00000]">
+                      <PillarIcon name="values" />
+                    </span>
+                    <h4 className="text-lg font-extrabold uppercase">Valores</h4>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      'Inovação',
+                      'Confiança e respeito',
+                      'Ética',
+                      'Qualidade e Pontualidade',
+                      'Responsabilidade Social',
+                    ].map((item) => (
+                      <span key={item} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </article>
               </div>
             </div>
           </div>
         </section>
 
-        <BlueToWhiteDivider />
+        <BlueToWhiteDivider blueColor="#001A5C" />
 
-        <section id="servicos" data-reveal className="py-16 sm:py-24">
+        <section id="servicos" data-reveal className="site-services relative left-1/2 w-screen -translate-x-1/2 py-16 text-[#10234F] sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
             <span className="inline-block text-sm font-extrabold tracking-wide text-[#A00000] uppercase">
               Áreas de Atuação
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#10234F] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#001A5C] tracking-tight">
               NOSSOS SERVIÇOS
             </h2>
-            <p className="text-base sm:text-lg text-slate-500 font-normal max-w-5xl mx-auto pt-2">
+            <p className="text-base sm:text-lg text-slate-600 font-normal max-w-5xl mx-auto pt-2">
               Com especialidade em tecnologia industrial, automatizamos e
               integramos processos por meio de soluções projetadas para cada
               operação.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="services-grid">
             {servicosData.map((servico) => (
               <article
                 key={servico.titulo}
-                className="service-card flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7"
+                className="service-card flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 text-[#10234F] shadow-sm sm:p-7"
               >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#001A5C]/[0.07] text-[#001A5C]">
+                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#001A5C] text-[#FF5A5A]">
                   <ServiceIcon name={servico.icon} />
                 </div>
                 <h3 className="mb-3 text-lg font-extrabold leading-snug text-[#10234F]">
                   {servico.titulo}
                 </h3>
-                <p className="text-[15px] leading-relaxed text-slate-700 sm:text-base">
+                <p className="text-[15px] leading-relaxed text-slate-700">
                   {servico.descricao}
                 </p>
                 <div className="mt-auto flex flex-wrap gap-3 pt-6">
                   <button
                     type="button"
                     onClick={() => setSelectedService(servico)}
-                    className="rounded-lg border border-[#001A5C]/25 px-4 py-2.5 text-sm font-bold text-[#001A5C] transition hover:border-[#001A5C] hover:bg-[#001A5C]/5"
+                    className="rounded-lg border border-[#001A5C]/25 px-4 py-2.5 text-sm font-bold text-[#001A5C] transition hover:border-[#001A5C] hover:bg-[#001A5C]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001A5C]"
                   >
                     Saiba Mais
                   </button>
                   <a
-                    href={`${whatsappUrl}%20Tenho%20interesse%20em%20${encodeURIComponent(servico.titulo)}.`}
+                    href={getWhatsAppUrl(`Olá, tenho interesse em ${servico.titulo}.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="rounded-lg bg-[#A00000] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#820000]"
@@ -310,24 +328,25 @@ function App() {
               </article>
             ))}
           </div>
+          </div>
         </section>
 
-        <BlueToWhiteDivider inverted />
+        <BlueToWhiteDivider inverted blueColor="#001A5C" />
 
         <section
           id="case-de-sucesso"
           data-reveal
-          className="relative left-1/2 w-screen -translate-x-1/2 bg-[#0C204F] py-16 text-white sm:py-20"
+          className="relative left-1/2 w-screen -translate-x-1/2 bg-[#001A5C] py-16 text-white sm:py-20"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-6 space-y-2">
-              <p className="text-sm font-extrabold uppercase tracking-wide text-[#F06A83]">
+              <p className="text-sm font-extrabold uppercase tracking-wide text-[#FF5A5A]">
                 Portfólio & Resultados
               </p>
-              <h2 className="text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+              <h2 className="text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl">
                 Projetos em foco
               </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p className="max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
                 Cada projeto tem metas e indicadores próprios. Abaixo, exemplos
                 de frentes de trabalho — resultados quantitativos dependem de
                 dados validados de cada cliente.
@@ -338,27 +357,21 @@ function App() {
               {[
                 {
                   title: 'Integração de linhas',
-                  issue: 'Equipamentos e etapas produtivas com comunicação fragmentada.',
-                  solution: 'Integração de controladores e padronização da troca de dados.',
-                  metric: 'Indicador: disponibilidade da linha',
+                  image: '/img/clp-placeholder.svg',
                 },
                 {
                   title: 'Redes industriais',
-                  issue: 'Necessidade de diagnóstico e maior confiabilidade na comunicação.',
-                  solution: 'Análise e estruturação de redes industriais adequadas ao processo.',
-                  metric: 'Indicador: falhas de comunicação',
+                  image: '/img/rede-industrial-placeholder.svg',
                 },
                 {
                   title: 'Supervisão de processos',
-                  issue: 'Dificuldade para visualizar estados, alarmes e tendências.',
-                  solution: 'Supervisório com informações organizadas para a operação.',
-                  metric: 'Indicador: tempo de resposta operacional',
+                  image: '/img/scada-placeholder.svg',
                 },
               ].map((item) => (
-                <article key={item.title} className="overflow-hidden rounded-2xl bg-white text-[#10234F] shadow-xl">
+                <article key={item.title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#10234F] shadow-md">
                   <img
-                    src={painelFuturistaImg}
-                    alt={`Painel industrial relacionado a ${item.title.toLowerCase()}`}
+                    src={item.image}
+                    alt={`Placeholder de imagem para ${item.title.toLowerCase()}`}
                     className="h-44 w-full object-cover"
                     loading="lazy"
                   />
@@ -368,12 +381,11 @@ function App() {
                     </p>
                     <h3 className="mb-4 text-xl font-extrabold">{item.title}</h3>
                     <dl className="space-y-3 text-sm leading-relaxed text-slate-700">
-                      <div><dt className="font-bold text-[#10234F]">Desafio</dt><dd>{item.issue}</dd></div>
-                      <div><dt className="font-bold text-[#10234F]">Solução</dt><dd>{item.solution}</dd></div>
+                      <div><dt className="font-bold text-[#10234F]">Cliente</dt><dd>A definir</dd></div>
+                      <div><dt className="font-bold text-[#10234F]">Problema</dt><dd>A definir</dd></div>
+                      <div><dt className="font-bold text-[#10234F]">Solução</dt><dd>A definir</dd></div>
+                      <div><dt className="font-bold text-[#10234F]">Resultado</dt><dd>A definir</dd></div>
                     </dl>
-                    <p className="mt-5 border-t border-slate-200 pt-4 text-sm font-bold text-[#001A5C]">
-                      {item.metric}
-                    </p>
                   </div>
                 </article>
               ))}
@@ -389,7 +401,7 @@ function App() {
       <BlueToWhiteDivider inverted blueColor="#001A5C" />
       <Footer />
       <a
-        href={whatsappUrl}
+        href={DEFAULT_WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Fale com a Dewice Tech pelo WhatsApp"
@@ -428,7 +440,7 @@ function App() {
             <p className="mt-5 text-sm font-extrabold uppercase tracking-wider text-[#A00000]">Benefícios</p>
             <p className="mt-2 leading-relaxed text-slate-700">{selectedService.beneficio}</p>
             <a
-              href={`${whatsappUrl}%20Tenho%20interesse%20em%20${encodeURIComponent(selectedService.titulo)}.`}
+              href={getWhatsAppUrl(`Olá, tenho interesse em ${selectedService.titulo}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-7 inline-flex rounded-lg bg-[#A00000] px-5 py-3 text-sm font-bold text-white hover:bg-[#820000]"
@@ -463,6 +475,45 @@ function ServiceIcon({ name }: { name: string }) {
   }
 
   return <svg {...commonProps}>{paths[name] ?? paths.gear}</svg>
+}
+
+function PillarIcon({ name }: { name: 'mission' | 'vision' | 'values' }) {
+  const commonProps = {
+    className: 'h-6 w-6',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.8,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    viewBox: '0 0 24 24',
+    'aria-hidden': true as const,
+  }
+
+  if (name === 'mission') {
+    return (
+      <svg {...commonProps}>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="12" cy="12" r="1" />
+      </svg>
+    )
+  }
+
+  if (name === 'vision') {
+    return (
+      <svg {...commonProps}>
+        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="2.5" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg {...commonProps}>
+      <path d="m12 3 9 6-9 12L3 9l9-6Z" />
+      <path d="m3 9 18 0M8 9l4 12 4-12" />
+    </svg>
+  )
 }
 
 function WhatsAppIcon() {

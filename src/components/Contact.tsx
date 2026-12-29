@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { DEFAULT_WHATSAPP_URL, getWhatsAppUrl, LINKEDIN_URL, PHONE, PHONE_TEL } from '../config'
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -34,14 +35,13 @@ export const Contact: React.FC = () => {
   }
 
   const handleWhatsAppDirect = () => {
-    const text = encodeURIComponent(
-      `Olá! Meu nome é ${formData.nome || 'Visitante'}.\nE-mail: ${formData.email || 'Não informado'}\n\nMensagem: ${formData.mensagem || 'Gostaria de saber mais sobre as soluções de automação da Dewice Tech.'}`
-    )
-    window.open(`https://wa.me/553432295277?text=${text}`, '_blank')
+    const text = `Olá! Meu nome é ${formData.nome || 'Visitante'}.\nE-mail: ${formData.email || 'Não informado'}\n\nMensagem: ${formData.mensagem || 'Gostaria de saber mais sobre as soluções de automação da Dewice Tech.'}`
+    window.open(getWhatsAppUrl(text), '_blank', 'noopener,noreferrer')
   }
 
   return (
-    <section id="contato" data-reveal className="py-16 sm:py-24">
+    <section id="contato" data-reveal className="relative left-1/2 w-screen -translate-x-1/2 bg-white py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       {/* 1. Título Central da Seção idêntico à referência e alinhado aos padrões da Dewice Tech */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
         <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#A00000] uppercase bg-red-50 border border-red-200/80 shadow-xs">
@@ -95,7 +95,7 @@ export const Contact: React.FC = () => {
 
               {/* Telefone (conforme informado na Imagem 2 da Dewice Tech) */}
               <a
-                href="tel:+553432295277"
+                href={`tel:${PHONE_TEL}`}
                 className="flex items-center gap-4 group text-slate-700 hover:text-[#A00000] transition-colors"
               >
                 <div className="w-11 h-11 rounded-full bg-slate-200/90 group-hover:bg-[#001A5C] text-[#001A5C] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300">
@@ -112,7 +112,7 @@ export const Contact: React.FC = () => {
                   </svg>
                 </div>
                 <span className="text-base font-semibold leading-tight">
-                  (34) 3229-5277
+                  {PHONE}
                 </span>
               </a>
 
@@ -154,7 +154,7 @@ export const Contact: React.FC = () => {
             <div className="pt-2 flex items-center gap-3">
               {/* LinkedIn */}
               <a
-                href="https://www.linkedin.com"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn da Dewice Tech"
@@ -167,7 +167,7 @@ export const Contact: React.FC = () => {
 
               {/* WhatsApp */}
               <a
-                href="https://wa.me/553432295277?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Dewice%20Tech."
+                href={DEFAULT_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp da Dewice Tech"
@@ -243,7 +243,7 @@ export const Contact: React.FC = () => {
                       value={formData.nome}
                       onChange={handleChange}
                       placeholder="Seu nome completo"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#001A5C]/20 focus:border-[#001A5C] transition-all text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-400 bg-white text-slate-800 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-[#001A5C]/25 focus:border-[#001A5C] transition-all text-sm"
                     />
                   </div>
 
@@ -263,7 +263,7 @@ export const Contact: React.FC = () => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="seu@email.com"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#001A5C]/20 focus:border-[#001A5C] transition-all text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-400 bg-white text-slate-800 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-[#001A5C]/25 focus:border-[#001A5C] transition-all text-sm"
                     />
                   </div>
 
@@ -283,7 +283,7 @@ export const Contact: React.FC = () => {
                       value={formData.mensagem}
                       onChange={handleChange}
                       placeholder="Como podemos ajudar?"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#001A5C]/20 focus:border-[#001A5C] transition-all text-sm resize-none"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-400 bg-white text-slate-800 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-[#001A5C]/25 focus:border-[#001A5C] transition-all text-sm resize-none"
                     />
                   </div>
 
@@ -377,6 +377,7 @@ export const Contact: React.FC = () => {
           </div>
         </div>
       )}
+      </div>
     </section>
   )
 }

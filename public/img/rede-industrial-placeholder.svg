@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder para projeto de rede industrial</title>
+  <desc id="desc">Imagem temporária para substituir por uma fotografia de rede industrial.</desc>
+  <rect width="1200" height="700" fill="#e7edf7"/>
+  <g fill="#001A5C" stroke="#FF5A5A" stroke-width="10">
+    <rect x="110" y="245" width="210" height="150" rx="22"/><rect x="495" y="125" width="210" height="150" rx="22"/><rect x="880" y="245" width="210" height="150" rx="22"/><rect x="495" y="430" width="210" height="150" rx="22"/>
+  </g>
+  <g fill="none" stroke="#001A5C" stroke-width="14">
+    <path d="m320 300 175-90m210 0 175 90M320 340l175 150m210 0 175-150"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="215" cy="320" r="25"/><circle cx="600" cy="200" r="25"/><circle cx="985" cy="320" r="25"/><circle cx="600" cy="505" r="25"/>
+  </g>
+  <text x="600" y="655" text-anchor="middle" fill="#001A5C" font-family="Arial,sans-serif" font-size="35" font-weight="700">PLACEHOLDER — REDE INDUSTRIAL</text>
+</svg>

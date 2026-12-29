@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --color-brand-blue: #001A5C;
-  --color-brand-red: #A00000;
+  --brand-blue: #001A5C;
+  --brand-red: #A00000;
+  --brand-red-light: #FF5A5A;
+  --header-blue: #001A5C;
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-red: var(--brand-red);
 }
 
 html {
@@ -19,6 +23,67 @@ body {
 
 section[id] {
   scroll-margin-top: 6rem;
+}
+
+.site-header {
+  background: linear-gradient(
+    90deg,
+    #fff 0%,
+    #fff 12%,
+    var(--header-blue) 25%,
+    var(--header-blue) 100%
+  );
+  box-shadow: 0 4px 25px rgb(0 0 0 / 14%);
+}
+
+.site-header-inner {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  max-width: 80rem;
+  transform: translateX(-50%);
+}
+
+.site-hero {
+  background: #fff;
+}
+
+.site-services {
+  background: #fff;
+}
+
+.team-photo-frame {
+  position: relative;
+  isolation: isolate;
+  margin: 0 10px 10px 0;
+}
+
+.team-photo-frame::before {
+  position: absolute;
+  z-index: -1;
+  inset: 10px -10px -10px 10px;
+  border: 2px solid var(--brand-red);
+  border-radius: 14px;
+  content: '';
+}
+
+.team-photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.services-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.services-grid > .service-card {
+  flex: 0 1 100%;
 }
 
 [data-reveal] {
@@ -40,6 +105,39 @@ section[id] {
   transform: translateY(-5px);
   border-color: rgb(0 26 92 / 18%);
   box-shadow: 0 18px 35px rgb(0 26 92 / 10%);
+}
+
+@media (min-width: 640px) {
+  .services-grid > .service-card {
+    flex-basis: calc(50% - 0.625rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-grid > .service-card {
+    flex-basis: calc(33.333% - 0.84rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .pillar-card {
+    min-height: 22.5rem;
+  }
+
+  .site-header {
+    background: linear-gradient(
+      90deg,
+      #fff 0%,
+      #fff 35%,
+      var(--header-blue) 55%,
+      var(--header-blue) 100%
+    );
+  }
+
+  .site-header [aria-expanded] {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

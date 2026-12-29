@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder para projeto de supervisório SCADA</title>
+  <desc id="desc">Imagem temporária para substituir por uma fotografia de supervisório SCADA.</desc>
+  <rect width="1200" height="700" fill="#e7edf7"/>
+  <rect x="180" y="105" width="840" height="440" rx="28" fill="#001A5C"/>
+  <rect x="220" y="145" width="760" height="360" rx="12" fill="#f8fafc"/>
+  <path d="M280 425h115V345h115V265h115v100h115v-145h115" fill="none" stroke="#A00000" stroke-width="16" stroke-linejoin="round"/>
+  <g fill="#FF5A5A"><circle cx="335" cy="210" r="20"/><circle cx="440" cy="210" r="20"/><circle cx="545" cy="210" r="20"/></g>
+  <text x="600" y="620" text-anchor="middle" fill="#001A5C" font-family="Arial,sans-serif" font-size="35" font-weight="700">PLACEHOLDER — SUPERVISÓRIO SCADA</text>
+</svg>

@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useRef } from 'react'
+import { DEFAULT_WHATSAPP_URL, LINKEDIN_URL } from '../config'
 
 interface NavItem {
   label: string
@@ -17,6 +18,8 @@ export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('#home')
+  const isProgrammaticScroll = useRef(false)
+  const scrollReleaseTimer = useRef<number | null>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,11 +32,31 @@ export const Header: React.FC = () => {
   }, [])
 
   useEffect(() => {
+    const handleScrollEnd = () => {
+      isProgrammaticScroll.current = false
+      if (scrollReleaseTimer.current !== null) {
+        window.clearTimeout(scrollReleaseTimer.current)
+        scrollReleaseTimer.current = null
+      }
+    }
+
+    window.addEventListener('scrollend', handleScrollEnd)
+    return () => {
+      window.removeEventListener('scrollend', handleScrollEnd)
+      if (scrollReleaseTimer.current !== null) {
+        window.clearTimeout(scrollReleaseTimer.current)
+      }
+    }
+  }, [])
+
+  useEffect(() => {
     const sections = navItems
       .map((item) => document.querySelector(item.href))
       .filter((section): section is Element => section !== null)
     const observer = new IntersectionObserver(
       (entries) => {
+        if (isProgrammaticScroll.current) return
+
         const visibleSection = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
@@ -49,6 +72,15 @@ export const Header: React.FC = () => {
   const handleNavClick = useCallback(
     (href: string) => {
       setIsMobileMenuOpen(false)
+      setActiveSection(href)
+      isProgrammaticScroll.current = true
+      if (scrollReleaseTimer.current !== null) {
+        window.clearTimeout(scrollReleaseTimer.current)
+      }
+      scrollReleaseTimer.current = window.setTimeout(() => {
+        isProgrammaticScroll.current = false
+        scrollReleaseTimer.current = null
+      }, 2000)
 
       const performScroll = () => {
         if (href === '#home') {
@@ -77,14 +109,12 @@ export const Header: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 font-sans ${
-        isScrolled
-          ? 'bg-[#001A5C]/90 backdrop-blur-md shadow-[0_4px_25px_rgba(0,0,0,0.2)] border-b border-white/10 py-3'
-          : 'bg-[#001A5C]/90 backdrop-blur-md border-b border-white/10 py-4 sm:py-5'
+      className={`site-header fixed top-0 left-0 right-0 z-50 border-b border-white/10 font-sans transition-all duration-300 ${
+        isScrolled ? 'is-scrolled py-3' : 'py-3 sm:py-4'
       }`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
+      <div className="site-header-inner mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between md:grid md:grid-cols-[24%_1fr_auto] md:items-center">
           {/* 1. Logotipo à esquerda */}
           <div className="flex items-center justify-start">
             <button
@@ -93,9 +123,9 @@ export const Header: React.FC = () => {
               aria-label="Dewice Tech - Voltar ao início"
             >
               <img
-                src="/dewice-tech-logo.png"
+                src="/logo-dewice-transparente.png"
                 alt="Dewice Tech Automação Industrial"
-                className="h-10 sm:h-12 w-auto object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
+                className="h-12 sm:h-14 w-auto object-contain"
               />
             </button>
           </div>
@@ -103,7 +133,7 @@ export const Header: React.FC = () => {
           {/* 2. Menu de navegação central (desktop) */}
           <nav
             aria-label="Menu principal"
-            className="hidden md:flex items-center gap-7 lg:gap-9 justify-self-center"
+            className="hidden md:flex items-center gap-5 lg:gap-8 justify-self-start md:ml-4 lg:ml-8"
           >
             {navItems.map((item) => (
               <button
@@ -112,7 +142,7 @@ export const Header: React.FC = () => {
                 aria-current={activeSection === item.href ? 'location' : undefined}
                 className={`relative cursor-pointer py-1 text-[13px] font-bold uppercase tracking-wider transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:rounded-full after:bg-[#A00000] after:transition-transform after:duration-300 ${
                   activeSection === item.href
-                    ? 'text-white after:scale-x-100'
+                    ? 'text-[#FF5A5A] after:scale-x-100'
                     : 'text-slate-200 after:scale-x-0 hover:text-white hover:after:scale-x-100'
                 }`}
               >
@@ -123,34 +153,9 @@ export const Header: React.FC = () => {
 
           {/* 3. Ações / Redes Sociais e Contato à direita (desktop) */}
           <div className="hidden md:flex items-center gap-4 lg:gap-5 justify-self-end">
-            {/* Telefone rápido */}
-            <a
-              href="tel:+553432295277"
-              className="hidden lg:flex items-center gap-2 text-xs font-semibold text-slate-200 hover:text-white transition-colors"
-              title="Ligue para nós: (34) 3229-5277"
-            >
-              <svg
-                className="w-4 h-4 text-[#A00000]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                />
-              </svg>
-              <span>(34) 3229-5277</span>
-            </a>
-
-            {/* Separador vertical sutil */}
-            <span className="hidden lg:inline-block w-px h-4 bg-slate-600/60" />
-
             {/* LinkedIn */}
             <a
-              href="https://www.linkedin.com"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn da Dewice Tech"
@@ -163,7 +168,7 @@ export const Header: React.FC = () => {
 
             {/* WhatsApp */}
             <a
-              href="https://wa.me/553432295277?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Dewice%20Tech."
+              href={DEFAULT_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Fale conosco via WhatsApp"
@@ -178,7 +183,7 @@ export const Header: React.FC = () => {
           {/* 4. Botão Hamburguer (mobile) */}
           <div className="flex md:hidden items-center gap-3">
             <a
-              href="https://wa.me/553432295277?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Dewice%20Tech."
+              href={DEFAULT_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
@@ -220,7 +225,7 @@ export const Header: React.FC = () => {
         {/* 5. Menu Mobile Drawer / Dropdown */}
         {isMobileMenuOpen && (
           <div className="md:hidden mt-3 pt-4 pb-6 border-t border-[#A00000]/30 animate-in fade-in slide-in-from-top-2 duration-200">
-            <nav className="flex flex-col space-y-3">
+            <nav aria-label="Menu principal" className="flex flex-col space-y-3">
               {navItems.map((item) => (
                 <button
                   key={item.href}
@@ -228,7 +233,7 @@ export const Header: React.FC = () => {
                   aria-current={activeSection === item.href ? 'location' : undefined}
                   className={`rounded-lg px-3 py-2.5 text-left text-sm font-bold uppercase tracking-wider transition-all ${
                     activeSection === item.href
-                      ? 'bg-[#A00000]/20 text-white'
+                      ? 'bg-[#A00000]/20 text-[#FF5A5A]'
                       : 'text-slate-200 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -238,31 +243,12 @@ export const Header: React.FC = () => {
             </nav>
 
             <div className="mt-5 pt-4 border-t border-slate-700/60 flex flex-col gap-3">
-              <a
-                href="tel:+553432295277"
-                className="flex items-center gap-3 text-sm text-slate-200 px-3 py-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
-              >
-                <svg
-                  className="w-4 h-4 text-[#A00000]"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                  />
-                </svg>
-                <span className="font-semibold">(34) 3229-5277</span>
-              </a>
-
               <div className="flex items-center gap-3 px-1">
                 <a
-                  href="https://www.linkedin.com"
+                  href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="LinkedIn da Dewice Tech"
                   className="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white border border-white/20 text-xs font-semibold text-[#0A66C2] hover:bg-slate-100 transition-all"
                 >
                   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -272,7 +258,7 @@ export const Header: React.FC = () => {
                 </a>
 
                 <a
-                  href="https://wa.me/553432295277?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Dewice%20Tech."
+                  href={DEFAULT_WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white border border-white/20 text-xs font-semibold text-[#25D366] shadow-sm hover:bg-slate-100 transition-all"
