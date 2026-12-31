@@ -4,7 +4,7 @@
   --brand-blue: #001A5C;
   --brand-red: #A00000;
   --brand-red-light: #FF5A5A;
-  --header-blue: #001A5C;
+  --header-background: #fff;
   --color-brand-blue: var(--brand-blue);
   --color-brand-red: var(--brand-red);
 }
@@ -26,22 +26,13 @@ section[id] {
 }
 
 .site-header {
-  background: linear-gradient(
-    90deg,
-    #fff 0%,
-    #fff 12%,
-    var(--header-blue) 25%,
-    var(--header-blue) 100%
-  );
+  background: var(--header-background);
   box-shadow: 0 4px 25px rgb(0 0 0 / 14%);
 }
 
 .site-header-inner {
-  position: relative;
-  left: 50%;
   width: 100vw;
-  max-width: 80rem;
-  transform: translateX(-50%);
+  max-width: none;
 }
 
 .site-hero {
@@ -122,16 +113,6 @@ section[id] {
 @media (max-width: 767px) {
   .pillar-card {
     min-height: 22.5rem;
-  }
-
-  .site-header {
-    background: linear-gradient(
-      90deg,
-      #fff 0%,
-      #fff 35%,
-      var(--header-blue) 55%,
-      var(--header-blue) 100%
-    );
   }
 
   .site-header [aria-expanded] {
